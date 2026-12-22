@@ -36,45 +36,16 @@ def emit(ps, d=0):
 
 
 emit(P)
-code = f'''--[[
-HOSPITAL PARA ROBLOX, EN CODIGO
+code = f'''local ORIGEN = CFrame.new(0, 0, 0)
 
-INSTRUCCIONES PARA LA IA QUE RECIBE ESTE ARCHIVO
-- Este script construye en Workspace un modelo llamado "Hospital completo" ({len(P)} piezas).
-- Agregalo al juego como un Script nuevo en ServerScriptService. No borres ni cambies el codigo existente.
-- No resumas, recortes ni reescribas los bloques TIPOS, GIROS y PIEZAS: son los datos del modelo.
-- Para mover el hospital cambia solo la variable ORIGEN.
-- El script avisa que termino con el atributo "Listo" del modelo. Desde otro script:
-      local h = workspace:WaitForChild("Hospital completo")
-      if not h:GetAttribute("Listo") then h:GetAttributeChangedSignal("Listo"):Wait() end
-
-ESTRUCTURA
-  Hospital completo
-    Hospital              edificio, interior y marquesina
-    Terreno del hospital  jardin, explanada, estacionamiento y autos
-    Ambulancias           2 modelos "Ambulancia"
-    Personajes            21 modelos decorativos, sin Humanoid
-- Suelo en Y = 0; la fachada mira hacia +Z. Todas las piezas estan ancladas.
-- Las puertas son modelos "Puerta"; sus hojas (piezas "Hoja") no tienen colision y se atraviesan caminando.
-- Hay nombres repetidos ("Ventana", "Puerta", "Muro"): usa GetDescendants() y filtra por nombre.
-- El modelo no tiene PrimaryPart. No incluye SpawnLocation ni iluminacion.
-
-USO A MANO: en Roblox Studio crea un Script en ServerScriptService, pega todo este archivo y presiona Play.
-]]
-
-local ORIGEN = CFrame.new(0, 0, 0)
-
--- nombre | forma | color | material | transparencia | reflejo | colision | sombra | extra
 local TIPOS = [[
 {chr(10).join(types)}
 ]]
 
--- cuaterniones de rotacion
 local GIROS = [[
 {chr(10).join(rots)}
 ]]
 
--- "+Nombre" abre un modelo, "-" lo cierra; pieza = tipo giro tamano(x y z) posicion(x y z)
 local PIEZAS = [[
 {chr(10).join(out)}
 ]]
